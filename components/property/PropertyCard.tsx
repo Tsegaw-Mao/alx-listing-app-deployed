@@ -1,13 +1,8 @@
 import React from "react";
+import Image from "next/image";
+import { Property } from "@/interfaces";
 
-export type Property = {
-  id: string | number;
-  title: string;
-  location: string;
-  price: number;
-  rating: number;
-  image: string;
-};
+
 
 type PropertyCardProps = {
   property: Property;
@@ -20,7 +15,7 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick }) => {
       className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:scale-105 transition-transform m-3 w-72"
       onClick={() => onClick?.(property.id)}
     >
-      <img
+      <Image
         src={property.image}
         alt={property.title}
         className="w-full h-48 object-cover"

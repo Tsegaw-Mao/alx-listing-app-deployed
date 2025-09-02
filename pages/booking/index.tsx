@@ -2,6 +2,7 @@ import axios from "axios";
 import { useState } from "react";
 
 export default function BookingForm() {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -14,17 +15,21 @@ export default function BookingForm() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
-      const response = await axios.post("/api/bookings", formData);
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings`,
+        formData
+      );
       alert("Booking confirmed!");
-    } catch (error) {
+    } catch (err) {
+      console.error(err);
       setError("Failed to submit booking.");
     } finally {
       setLoading(false);

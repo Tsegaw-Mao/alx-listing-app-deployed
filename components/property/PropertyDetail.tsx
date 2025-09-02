@@ -1,8 +1,9 @@
 // components/property/PropertyDetail.tsx
-import { PropertyProps } from "@/interfaces/index";
+import { PropertyProps } from "@/interfaces";
 import BookingSection from "./BookingSection";
 import ReviewSection from "./ReviewSection";
 import { useState } from "react";
+import Image from "next/image";
 
 const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => {
   const [tab, setTab] = useState<"offer" | "reviews" | "host">("offer");
@@ -24,7 +25,7 @@ const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => 
 
         {/* Image Grid */}
         <div className="grid grid-cols-2 gap-4 mt-4">
-          <img
+          <Image
             src={property.image as unknown as string}
             alt={property.name}
             className="col-span-2 w-full h-96 object-cover rounded-lg"
@@ -85,7 +86,7 @@ const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => 
               </ul>
             </div>
           )}
-          {tab === "reviews" && <ReviewSection reviews={property.offers.reviews} />}
+          {tab === "reviews" && <ReviewSection propertyId={property.id} />}
           {tab === "host" && (
             <div>
               <h3 className="text-xl font-semibold">Host Information</h3>
@@ -95,9 +96,10 @@ const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => 
         </div>
       </div>
 
-      {/* Right content */}
+      {/* Right content*/}
+      
       <div className="w-full lg:w-96 sticky top-20 self-start">
-        <BookingSection price={property.price} discount={property.discount} />
+        <BookingSection price={property.price} />
       </div>
     </div>
   );

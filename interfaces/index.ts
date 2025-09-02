@@ -11,6 +11,7 @@ export interface ButtonProps {
 }
 
 export interface PropertyProps{
+    id:      number;
     name:     string;
     address:  Address;
     rating:   number;
@@ -31,6 +32,7 @@ export interface Offers {
     bed:       string;
     shower:    string;
     occupants: string;
+    host?: string;
 }
 
 export interface PillProps {
@@ -39,3 +41,12 @@ export interface PillProps {
   onClick?: () => void;
   className?: string;
 }
+
+export type Property = {
+  id: string | number;
+  title: string;
+  location: string;
+  price: number;
+  rating: number;
+  image: string;
+};
